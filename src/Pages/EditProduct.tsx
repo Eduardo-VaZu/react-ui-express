@@ -1,7 +1,24 @@
 import { Form, NavLink } from 'react-router-dom'
 
-export default function EditProduct() {
+import { useLoaderData } from 'react-router-dom'
+import { type ProductsType } from '../types'
+import { useState } from 'react'
 
+export default function EditProduct() {
+    const { product } = useLoaderData() as { product: ProductsType }
+
+    const [form, setForm] = useState({
+        name: product.name,
+        price: product.price,
+    })
+
+    const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        setForm({
+            ...form,
+            [e.target.name]: e.target.value,
+        })
+
+    }
 
    return (
         <>
@@ -17,6 +34,7 @@ export default function EditProduct() {
             <Form
                 className="mt-10 bg-white rounded-xl border-zinc-800 shadow-lg p-8 max-w-6xl mx-auto"
                 method="POST"
+                action={`/producto/${product.id}/editar`}
             >
                 <div className="mb-6">
                     <label
@@ -31,6 +49,8 @@ export default function EditProduct() {
                         className="mt-1 block w-full p-4 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition"
                         placeholder="Ej: Camiseta de algodón"
                         name="name"
+                        value={form.name}
+                        onChange={handleChange}
                     />
                 </div>
 
@@ -49,6 +69,8 @@ export default function EditProduct() {
                         className="mt-1 block w-full p-4 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition"
                         placeholder="Ej: 199.99"
                         name="price"
+                        value={form.price}
+                        onChange={handleChange}
                     />
                 </div>
 

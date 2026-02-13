@@ -1,11 +1,12 @@
-import { createBrowserRouter } from 'react-router-dom'
+import { createBrowserRouter} from 'react-router-dom'
 import Layout from './layout/Layout'
 import Products from './Pages/Products'
 import NewProduct from './Pages/NewProduct'
 import EditProduct from './Pages/EditProduct'
 import { action as addProductAction } from './routes/newProduct.action'
 import { loader as getProductLoader } from './routes/getProduct.loader'
-import { loader as editProductLoader } from './routes/updateProduct.action'
+import { loader as editProductLoader, action as updateProductAction } from './routes/updateProduct.loader'
+import { action as statProductAction } from './routes/statProduct.action'
 
 export const router = createBrowserRouter([
     {
@@ -15,7 +16,8 @@ export const router = createBrowserRouter([
             {
                 index: true,
                 element: <Products />,
-                loader: getProductLoader
+                loader: getProductLoader,
+                action: statProductAction
             },
             {
                 path: 'producto/nuevo',
@@ -25,7 +27,8 @@ export const router = createBrowserRouter([
             {
                 path: 'producto/:id/editar',
                 element: <EditProduct />,
-                loader: editProductLoader
+                loader: editProductLoader,
+                action: updateProductAction
             }
         ]
     }
